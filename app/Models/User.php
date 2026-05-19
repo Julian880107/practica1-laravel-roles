@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Role;
+use App\Models\Post;
 
 class User extends Authenticatable
 {
@@ -58,5 +59,11 @@ class User extends Authenticatable
     public function hasRole($role)
     {
         return $this->roles->where('name', $role)->isNotEmpty();
+    }
+
+    // Relación con posts
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
     }
 }
