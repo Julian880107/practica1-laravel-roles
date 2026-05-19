@@ -1,4 +1,4 @@
-# Practica Laravel - CRUD y Gestión de Archivos
+# Practica Laravel Completa
 
 ## Tecnologías utilizadas
 
@@ -8,16 +8,21 @@
 - Laravel Breeze
 - TailwindCSS
 
-## Funcionalidades
+---
 
-### Práctica 1
+# Funcionalidades
+
+## Práctica 1 — Autenticación y Roles
 
 - Registro e inicio de sesión
 - Middleware de roles
 - Restricción de acceso
 - Usuario administrador
+- Error 403 para usuarios no autorizados
 
-### Práctica 2
+---
+
+## Práctica 2 — CRUD y Relaciones
 
 - CRUD de Posts
 - Relaciones Eloquent
@@ -27,9 +32,10 @@
 - Tags
 - Comentarios
 
-### Práctica 3
+---
 
-- Gestión de archivos
+## Práctica 3 — Gestión de Archivos
+
 - Upload de imágenes
 - Upload de PDF
 - Validación de archivos
@@ -38,7 +44,9 @@
 - Storage de Laravel
 - Attachments relacionados a Posts
 
-### Práctica 4
+---
+
+## Práctica 4 — Factories y Seeders
 
 - Factories
 - Seeders
@@ -50,7 +58,21 @@
 - Tags automáticos
 - Relaciones automáticas entre modelos
 
-## Instalación
+---
+
+## Práctica 5 — Panel Administrativo y Auditoría
+
+- Panel administrativo
+- Dashboard de estadísticas
+- Registro de auditorías
+- Historial de cambios
+- Logs automáticos
+- Middleware admin
+- Auditoría automática de Posts
+
+---
+
+# Instalación
 
 ```bash
 composer install
@@ -61,28 +83,62 @@ npm run dev
 php artisan serve
 ```
 
-## Ejecutar seeders
+---
+
+# Ejecutar Seeders
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-## Usuario administrador
+---
+
+# Usuario Administrador
 
 Correo:
+
+```text
 admin@gmail.com
+```
 
 Contraseña:
+
+```text
 12345678
+```
 
-## Rutas principales
+---
 
+# Rutas principales
+
+```text
 /posts
+```
 
+```text
 /posts/create
+```
 
+```text
 /admin
+```
 
-## Autor
+```text
+/admin/audits
+```
+
+---
+
+# GitHub
+
+```bash
+git add .
+git commit -m "Proyecto Laravel completo"
+git push
+```
+
+---
+
+# Autor
 
 Julian
