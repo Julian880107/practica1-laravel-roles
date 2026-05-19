@@ -38,6 +38,18 @@
 - Storage de Laravel
 - Attachments relacionados a Posts
 
+### Práctica 4
+
+- Factories
+- Seeders
+- Faker
+- Generación automática de datos
+- Posts automáticos
+- Comentarios automáticos
+- Categorías automáticas
+- Tags automáticos
+- Relaciones automáticas entre modelos
+
 ## Instalación
 
 ```bash
@@ -47,6 +59,12 @@ php artisan migrate
 php artisan storage:link
 npm run dev
 php artisan serve
+```
+
+## Ejecutar seeders
+
+```bash
+php artisan migrate:fresh --seed
 ```
 
 ## Usuario administrador
