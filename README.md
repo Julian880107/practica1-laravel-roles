@@ -1,4 +1,4 @@
-# Practica 2 - CRUD Laravel
+# Practica Laravel - CRUD y Gestión de Archivos
 
 ## Tecnologías utilizadas
 
@@ -10,8 +10,15 @@
 
 ## Funcionalidades
 
+### Práctica 1
+
 - Registro e inicio de sesión
 - Middleware de roles
+- Restricción de acceso
+- Usuario administrador
+
+### Práctica 2
+
 - CRUD de Posts
 - Relaciones Eloquent
 - Policies
@@ -19,7 +26,17 @@
 - Categorías
 - Tags
 - Comentarios
-- Restricción de acceso
+
+### Práctica 3
+
+- Gestión de archivos
+- Upload de imágenes
+- Upload de PDF
+- Validación de archivos
+- Descarga de archivos
+- Eliminación de archivos
+- Storage de Laravel
+- Attachments relacionados a Posts
 
 ## Instalación
 
@@ -27,6 +44,7 @@
 composer install
 npm install
 php artisan migrate
+php artisan storage:link
 npm run dev
 php artisan serve
 ```

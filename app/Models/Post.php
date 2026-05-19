@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Tag;
 use App\Models\Comment;
 use App\Models\User;
+use App\Models\Attachment;
 
 class Post extends Model
 {
@@ -15,6 +16,7 @@ class Post extends Model
         'category_id',
         'title',
         'content',
+        'file',
         'views',
         'published_at',
     ];
@@ -37,5 +39,10 @@ class Post extends Model
     public function comments()
     {
         return $this->hasMany(Comment::class);
+    }
+
+    public function attachments()
+    {
+        return $this->hasMany(Attachment::class);
     }
 }

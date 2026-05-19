@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\AttachmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,6 +20,11 @@ Route::get('/admin', function () {
 Route::middleware('auth')->group(function () {
 
     Route::resource('posts', PostController::class);
+
+    Route::delete(
+        '/attachments/{attachment}',
+        [AttachmentController::class, 'destroy']
+    )->name('attachments.destroy');
 
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\Category;
 use App\Models\Tag;
+use App\Models\Attachment;
 use App\Http\Requests\StorePostRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
@@ -14,7 +15,7 @@ class PostController extends Controller
 
     public function index()
     {
-        $posts = Post::with('author', 'category', 'tags')
+        $posts = Post::with('author', 'category', 'tags', 'attachments')
             ->latest()
             ->paginate(10);
 
@@ -42,13 +43,27 @@ class PostController extends Controller
             $post->tags()->attach($request->tags);
         }
 
+        if ($request->hasFile('attachments')) {
+            foreach ($request->file('attachments') as $file) {
+                $path = $file->store('posts', 'public');
+
+                Attachment::create([
+                    'post_id' => $post->id,
+                    'filename' => $file->getClientOriginalName(),
+                    'filepath' => $path,
+                    'filetype' => $file->getClientMimeType(),
+                    'filesize' => $file->getSize(),
+                ]);
+            }
+        }
+
         return redirect()->route('posts.show', $post)
             ->with('success', 'Post creado exitosamente');
     }
 
     public function show(Post $post)
     {
-        $post->load('author', 'category', 'tags', 'comments.author');
+        $post->load('author', 'category', 'tags', 'comments.author', 'attachments');
 
         return view('posts.show', compact('post'));
     }
@@ -75,6 +90,20 @@ class PostController extends Controller
         ]);
 
         $post->tags()->sync($request->tags ?? []);
+
+        if ($request->hasFile('attachments')) {
+            foreach ($request->file('attachments') as $file) {
+                $path = $file->store('posts', 'public');
+
+                Attachment::create([
+                    'post_id' => $post->id,
+                    'filename' => $file->getClientOriginalName(),
+                    'filepath' => $path,
+                    'filetype' => $file->getClientMimeType(),
+                    'filesize' => $file->getSize(),
+                ]);
+            }
+        }
 
         return redirect()->route('posts.show', $post)
             ->with('success', 'Post actualizado');

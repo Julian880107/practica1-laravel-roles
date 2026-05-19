@@ -16,39 +16,97 @@
                 </div>
             @endif
 
-            <form action="{{ route('posts.store') }}" method="POST">
+            <form
+                action="{{ route('posts.store') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
                 @csrf
 
                 <label>Título</label>
-                <input type="text" name="title" value="{{ old('title') }}" style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;">
+                <input
+                    type="text"
+                    name="title"
+                    value="{{ old('title') }}"
+                    style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;"
+                >
 
                 <label>Contenido</label>
-                <textarea name="content" rows="6" style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;">{{ old('content') }}</textarea>
+                <textarea
+                    name="content"
+                    rows="6"
+                    style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;"
+                >{{ old('content') }}</textarea>
 
                 <label>Categoría</label>
-                <select name="category_id" style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;">
+                <select
+                    name="category_id"
+                    style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;"
+                >
                     <option value="">Selecciona una categoría</option>
+
                     @foreach($categories as $category)
-                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+
+                        <option value="{{ $category->id }}">
+
+                            {{ $category->name }}
+
+                        </option>
+
                     @endforeach
+
                 </select>
 
                 <label>Etiquetas</label>
+
                 <div style="margin-bottom:15px;">
+
                     @foreach($tags as $tag)
+
                         <label style="display:block;">
-                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}">
+
+                            <input
+                                type="checkbox"
+                                name="tags[]"
+                                value="{{ $tag->id }}"
+                            >
+
                             {{ $tag->name }}
+
                         </label>
+
                     @endforeach
+
                 </div>
 
-                <label>Fecha de publicación</label>
-                <input type="datetime-local" name="published_at" style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;">
+                <label>Archivos</label>
 
-                <button type="submit" style="background:#2563eb; color:white; padding:10px 18px; border-radius:6px;">
+                <input
+                    type="file"
+                    name="attachments[]"
+                    multiple
+                    style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;"
+                >
+
+                <small style="display:block; margin-bottom:15px; color:gray;">
+                    Permitidos: JPG, PNG, PDF, DOC, DOCX (Máx. 5MB)
+                </small>
+
+                <label>Fecha de publicación</label>
+
+                <input
+                    type="datetime-local"
+                    name="published_at"
+                    style="width:100%; border:1px solid #ccc; padding:8px; margin-bottom:15px;"
+                >
+
+                <button
+                    type="submit"
+                    style="background:#2563eb; color:white; padding:10px 18px; border-radius:6px;"
+                >
                     Guardar Post
                 </button>
+
             </form>
 
         </div>

@@ -6,24 +6,16 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StorePostRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, mixed>
-     */
     public function rules(): array
     {
         return [
 
-            'title' => 'required|string|min:5|max:200|unique:posts',
+            'title' => 'required|string|min:5|max:200',
 
             'content' => 'required|string|min:50',
 
@@ -33,7 +25,11 @@ class StorePostRequest extends FormRequest
 
             'tags.*' => 'exists:tags,id',
 
-            'published_at' => 'nullable|date|after:today',
+            'published_at' => 'nullable|date',
+
+            'attachments' => 'nullable|array',
+
+            'attachments.*' => 'file|mimes:jpg,jpeg,png,pdf,doc,docx|max:5120',
         ];
     }
 
@@ -48,6 +44,10 @@ class StorePostRequest extends FormRequest
             'content.min' => 'El contenido debe tener al menos 50 caracteres',
 
             'tags.min' => 'Debes seleccionar al menos 1 etiqueta',
+
+            'attachments.*.mimes' => 'Solo se permiten imágenes, PDF o documentos Word',
+
+            'attachments.*.max' => 'El archivo no puede superar 5MB',
         ];
     }
 }
